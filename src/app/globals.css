@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+
+  --color-paper: #e7ebf1;
+  --color-ink: #0f1a30;
+  --color-slate: #4f5c76;
+  --color-line: #c5cedb;
+  --color-night: #0b1322;
+  --color-deck: #18243e;
+  --color-edge: #33425f;
+  --color-mist: #b4c0d8;
+  --color-accent: #2440e6;
+  --color-glow: #a9b8ff;
+  --color-alert: #ff8a7a;
+  --color-done: #15803d;
+  --color-done-bright: #4ade80;
+
+  /* Cores dos estímulos: fazem parte do instrumento, não do tema. */
+  --color-go: #0000ff;
+  --color-nogo: #ffa500;
+  --color-square: #3b82f6;
+  --color-flash: #fbbf24;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .on-night :focus-visible {
+    outline-color: var(--color-glow);
+  }
+}
+
+@keyframes acknowledge {
+  from {
+    box-shadow: 0 0 0 0 rgb(251 191 36 / 0.9);
+  }
+  to {
+    box-shadow: 0 0 0 28px rgb(251 191 36 / 0);
+  }
+}
+
+/* Contagem dos botões com espera: preenche da esquerda para a direita. */
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@utility countdown-fill {
+  animation: fill var(--duration) linear both;
+}
+
+@utility animate-acknowledge {
+  animation: acknowledge 260ms ease-out;
+}
+
+/* Boas-vindas, check desenhado ao fim de cada teste e agradecimento ao fim da bateria. */
+
+/* O círculo surge, espera os outros dois e cresce até cobrir a tela. */
+@keyframes flood {
+  0% {
+    clip-path: circle(0rem);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  30%,
+  45% {
+    clip-path: circle(2.75rem);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  100% {
+    clip-path: circle(75%);
+  }
+}
+@utility animate-flood {
+  animation: flood 1400ms var(--delay, 0ms) both;
+}
+
+@keyframes wave {
+  from {
+    transform: scaleY(0.35);
+  }
+}
+@utility animate-wave {
+  animation: wave 620ms ease-in-out infinite alternate;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+}
+@utility animate-pop {
+  animation: pop 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@utility animate-draw {
+  stroke-dasharray: 1;
+  animation: draw 320ms ease-out calc(var(--delay, 0ms) + 240ms) both;
+}
+
+@keyframes shockwave {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+@utility animate-shockwave {
+  opacity: 0;
+  animation: shockwave 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--delay, 0ms) + 180ms);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+}
+@utility animate-rise {
+  animation: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) both;
+}
+
+@keyframes reveal {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+@utility animate-reveal {
+  animation: reveal 700ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Os símbolos chegam de fora da tela, tomam impulso, somem no centro e reaparecem em volta do check. */
+@keyframes gather {
+  0% {
+    transform: rotate(calc(var(--angle) - 160deg)) translateY(-80vmax) rotate(calc(160deg - var(--angle)));
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  52% {
+    transform: rotate(var(--angle)) translateY(calc(var(--orbit) * -1)) rotate(calc(var(--angle) * -1));
+    animation-timing-function: ease-in-out;
+  }
+  60% {
+    transform: rotate(calc(var(--angle) - 12deg)) translateY(calc(var(--orbit) * -1.12))
+      rotate(calc(12deg - var(--angle)));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+  }
+  72% {
+    transform: rotate(calc(var(--angle) + 90deg)) translateY(0) rotate(calc(-90deg - var(--angle))) scale(0.3);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  100% {
+    transform: rotate(calc(var(--angle) + 180deg)) translateY(calc(var(--orbit) * -1))
+      rotate(calc(-180deg - var(--angle)));
+  }
+}
+@utility animate-gather {
+  animation: gather 2400ms both;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@utility animate-orbit {
+  animation: orbit 48s linear infinite;
+}
+@utility animate-orbit-back {
+  animation: orbit 48s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-"]:not(.animate-acknowledge) {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
